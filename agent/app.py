@@ -8,8 +8,8 @@ def fazer_login(usuario, senha):
         return "Acesso Negado"
 
     conexao = sqlite3.connect("banco-de_dados.db")
+
     try:
-        # Parâmetros mantêm os valores como dados, nunca como SQL executável.
         resultado = conexao.execute(
             "SELECT 1 FROM usuarios WHERE username = ? AND password = ? LIMIT 1",
             (usuario, senha),
